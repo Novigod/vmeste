@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#14061f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Вместе">
+<title>Вместе</title>
+<style>
+:root{--bg:#14061f;--bg2:#2b0d47;--pink:#ff5c9a;--lilac:#c58bff;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);--tx:#fbeeff;--mut:#b9a3cc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,"SF Pro Text",Roboto,system-ui,sans-serif;overscroll-behavior:none}
+body{background:radial-gradient(120% 80% at 50% 0,var(--bg2),var(--bg) 70%);overflow-x:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.45;z-index:0;animation:fl 14s ease-in-out infinite alternate}
+.o1{width:260px;height:260px;background:#ff3d8b;top:-60px;left:-80px}
+.o2{width:300px;height:300px;background:#7a2cff;bottom:-100px;right:-100px;animation-delay:-6s}
+@keyframes fl{to{transform:translate(40px,60px) scale(1.15)}}
+.screen{position:relative;z-index:1;min-height:100%;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px calc(env(safe-area-inset-bottom,0px) + 18px);max-width:480px;margin:0 auto}
+.screen.on{display:flex}
+h1{font:italic 700 64px/1 ui-serif,Georgia,"Times New Roman",serif;margin:8vh 0 6px;text-align:center;background:linear-gradient(90deg,var(--pink),var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1px}
+.sub{text-align:center;color:var(--mut);margin:0 0 28px}
+h2{font:600 22px/1.3 ui-serif,Georgia,serif;margin:6px 0 16px}
+.btn{width:100%;min-height:54px;border:0;border-radius:18px;font:600 17px inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--pink),#a54bff);box-shadow:0 8px 24px rgba(255,92,154,.3);margin-top:12px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.5}
+.roles{display:flex;gap:10px}
+.role{flex:1;min-height:64px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--tx);font:600 18px inherit;font-family:inherit;transition:.2s}
+.role.sel{border-color:var(--pink);background:rgba(255,92,154,.2);box-shadow:0 0 0 4px rgba(255,92,154,.15)}
+.lab{color:var(--mut);font-size:14px;margin:18px 0 8px}
+input,textarea{width:100%;border-radius:16px;border:1.5px solid var(--line);background:rgba(0,0,0,.25);color:var(--tx);font:inherit;font-size:17px;padding:14px;outline:none}
+input:focus,textarea:focus{border-color:var(--lilac)}
+input.code{text-align:center;font-size:28px;letter-spacing:8px;font-weight:700}
+textarea{min-height:120px;resize:none;margin-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.tag{display:inline-block;font-size:13px;color:var(--lilac);background:rgba(197,139,255,.14);padding:4px 12px;border-radius:99px;margin-bottom:10px}
+header{padding-bottom:6px}
+.top{display:flex;align-items:center;gap:8px}.sp{flex:1}
+.pill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font:14px inherit;font-family:inherit;min-height:40px}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff6b6b}.ok .dot{background:#5dffa8;box-shadow:0 0 8px #5dffa8}
+.ib{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;color:var(--tx)}
+.pl{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0}
+.who{padding:8px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;opacity:.55;transition:.3s}
+.who.on{opacity:1;border-color:var(--pink)}
+.hearts{animation:beat 1.4s infinite}@keyframes beat{50%{transform:scale(1.25)}}
+.lv{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.bar{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lilac));transition:width .6s}
+#main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+.opt{width:100%;min-height:54px;margin-top:10px;border-radius:16px;border:1.5px solid var(--line);background:rgba(0,0,0,.2);color:var(--tx);font:17px inherit;font-family:inherit;transition:.2s}
+.opt.sel{border-color:var(--pink);background:rgba(255,92,154,.22)}
+.opt:disabled:not(.sel){opacity:.45}
+.wait{color:var(--mut);text-align:center;margin:16px 0 0}
+.ans{background:rgba(0,0,0,.25);border-radius:16px;padding:12px 14px;margin-top:10px;word-break:break-word}
+.ans small{color:var(--lilac);display:block}
+.big{font:700 54px ui-serif,Georgia,serif;text-align:center;color:var(--pink);animation:up .9s}
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.6)}}
+.ringw{position:relative;width:230px;height:230px;margin:10px auto}
+.ringw svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.hb{position:absolute;inset:32px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff8fba,#b0306b);font-size:56px;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 0 30px rgba(255,92,154,.5);transition:transform .15s}
+.hb.me{transform:scale(.92);box-shadow:0 0 50px var(--pink)}
+.story{border-left:3px solid var(--pink);padding-left:12px;margin:14px 0;color:#f3dcff;font-family:ui-serif,Georgia,serif}
+#ov{position:fixed;inset:0;z-index:5;background:rgba(10,3,18,.85);display:none;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 24px;overflow:auto}
+#ov.on{display:block}#ov>div{max-width:480px;margin:0 auto}
+.ach{display:flex;gap:10px;align-items:center;padding:8px 0;opacity:.35}.ach.u{opacity:1}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translate(-50%,30px);background:#fff;color:#2b0d47;padding:12px 18px;border-radius:99px;font-weight:600;opacity:0;transition:.3s;z-index:9;max-width:90%;text-align:center;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.codebox{font:700 44px ui-monospace,Menlo,monospace;letter-spacing:8px;text-align:center;margin:8px 0 12px;color:var(--pink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+
+<section class="screen on" id="menu">
+  <h1>Вместе</h1>
+  <p class="sub">Игра для двоих — на расстоянии, но рядом</p>
+  <div class="lab">Кто ты?</div>
+  <div class="roles">
+    <button class="role" id="rk" onclick="pick('k')">Кирилл</button>
+    <button class="role" id="rc" onclick="pick('c')">Камила</button>
+  </div>
+  <button class="btn" onclick="createRoom()">Создать комнату</button>
+  <div class="lab">Или введи код от партнёра</div>
+  <input id="codein" class="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="······" oninput="this.value=this.value.replace(/\D/g,'')">
+  <button class="btn ghost" onclick="joinRoom()">Присоединиться</button>
+  <button class="btn ghost" id="resume" style="display:none" onclick="resume()"></button>
+</section>
+
+<section class="screen" id="room">
+  <header>
+    <div class="top">
+      <button class="pill" id="st" onclick="reconnect(true)"><i class="dot"></i><span id="stt">Подключение…</span></button>
+      <div class="sp"></div>
+      <button class="ib" onclick="openStory()" aria-label="История">📖</button>
+      <button class="ib" onclick="leave()" aria-label="Выйти">✕</button>
+    </div>
+    <div class="pl"><div class="who" id="wk">Кирилл</div><div class="hearts">💞</div><div class="who" id="wc">Камила</div></div>
+    <div class="lv"><span id="lvl">Ур. 1</span><div class="bar"><b id="bar"></b></div><span id="sc">0 ★</span></div>
+  </header>
+  <div id="main"></div>
+</section>
+
+<div id="ov" onclick="if(event.target===this)this.classList.remove('on')"><div id="ovc"></div></div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const N={k:'Кирилл',c:'Камила'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const D={
+ q:["Какой наш момент ты бы пересматривал(а) как любимое кино?","Что я делаю такого, от чего ты невольно улыбаешься?","Куда бы ты поехал(а) со мной прямо завтра?","Какое слово лучше всего описывает нас двоих?","Чему ты хочешь научиться вместе со мной?","Что для тебя идеальный вечер вдвоём?","За что ты мне благодарен(на) больше всего?","Какая мечта на этот год у тебя есть, и чем я могу помочь?"],
+ m:[{t:"Идеальный вечер",o:["Кино и плед","Прогулка по городу","Готовим вместе","Играем в игры"]},{t:"Отпуск мечты",o:["Море","Горы","Большой город","Уютный домик"]},{t:"Утро вместе",o:["Блины","Омлет","Круассаны","Просто кофе"]},{t:"Музыка вечером",o:["Спокойная","Танцевальная","Рок","Тишина"]},{t:"Суперсила для двоих",o:["Телепортация","Остановка времени","Телепатия","Полёт"]},{t:"Питомец",o:["Кот","Собака","Хомяк","Дракон"]}],
+ t:["Скажите друг другу по одному искреннему комплименту — голосом или в сообщении.","Договоритесь о дате и месте вашего следующего свидания.","Отправьте друг другу фото того, что рядом прямо сейчас, и подпишите его.","Расскажите друг другу о самом хорошем моменте этой недели.","Придумайте вместе прозвище для вашей пары.","Включите одну и ту же песню и послушайте её вместе."]
+};
+const STORY=[
+ ["Две звезды","Давным-давно в тёмном небе жили две далёкие звезды — Кирилл и Камила. Они видели свет друг друга, но не могли сблизиться."],
+ ["Сигнал","Однажды Камила заметила: свет Кирилла мерцает в такт её сердцу. Она ответила тем же ритмом — и небо стало теплее."],
+ ["Мост","Из лучей их света начал расти мост. Каждая общая минута добавляла ему одну ступень."],
+ ["Созвездие","На середине моста вокруг зажглись новые звёзды — все мечты, которыми вы делились друг с другом."],
+ ["Вместе","Теперь на небе одно созвездие с двумя именами. Оно называется «Вместе». Эту историю вы пишете каждый день."]
+];
+const AC={first:['🌱','Первый шаг — первый раунд пройден'],match:['🌊','Одна волна — 3 совпадения'],heart:['💓','Сердцебиение — держали вместе'],lv2:['✨','Новая глава — 2 уровень'],s300:['🔥','300 очков'],r12:['💞','12 раундов вместе']};
+const TYPES=['q','m','t','h'];
+
+let sb,ch,me=localStorage.vmRole||'k',code='',isHost=false,S=null,online=false,partner=false,dup=false,draft='',lastSig='',lastRound=-1,seenAch=null,pid=Math.random().toString(36).slice(2);
+const other=()=>me==='k'?'c':'k';
+const lvl=()=>1+Math.floor(S.score/100);
+const cur=()=>{const ty=TYPES[S.round%4];return{ty,i:ty==='h'?0:(S.off+Math.floor(S.round/4))%D[ty].length}};
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function pick(r){me=r;localStorage.vmRole=r;$('#rk').classList.toggle('sel',r==='k');$('#rc').classList.toggle('sel',r==='c')}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+
+// ---------- запуск ----------
+(function init(){
+ pick(me);
+ const u=new URLSearchParams(location.search).get('code');if(u)$('#codein').value=u.replace(/\D/g,'').slice(0,6);
+ const ses=JSON.parse(localStorage.vmSession||'null');
+ if(ses){const b=$('#resume');b.style.display='block';b.textContent='Вернуться в комнату '+ses.code}
+ if(!window.CFG||!CFG.SUPABASE_URL||!CFG.SUPABASE_KEY||!window.supabase){
+  $('#menu').insertAdjacentHTML('beforeend','<div class="card" style="margin-top:16px"><b>Нужна настройка.</b><br>Впишите ключи Supabase в файл config.js (см. README.md) и обновите страницу.</div>');return}
+ sb=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY,{realtime:{params:{eventsPerSecond:20}}});
+})();
+
+function need(){if(!sb){toast('Сначала впишите ключи в config.js');return false}return true}
+function createRoom(){
+ if(!need())return;code=String(Math.floor(100000+Math.random()*900000));isHost=true;
+ S={phase:'lobby',score:0,round:0,off:Math.floor(Math.random()*8),ans:{},hold:{},prog:0,ach:[],matches:0,done:0,up:0,gain:0};
+ enter();
+}
+function joinRoom(){
+ if(!need())return;const c=$('#codein').value;
+ if(c.length!==6)return toast('Введи 6 цифр кода');
+ code=c;isHost=false;S=null;enter();
+}
+function resume(){
+ if(!need())return;const s=JSON.parse(localStorage.vmSession);code=s.code;me=s.me;isHost=s.host;pick(me);
+ S=isHost?JSON.parse(localStorage['vm-'+code]||'null'):null;
+ if(isHost&&!S)S={phase:'lobby',score:0,round:0,off:0,ans:{},hold:{},prog:0,ach:[],matches:0,done:0,up:0,gain:0};
+ enter();
+}
+function enter(){
+ localStorage.vmSession=JSON.stringify({code,me,host:isHost});
+ seenAch=null;lastSig='';show('room');connect();render(true);
+}
+function leave(){
+ if(!confirm('Выйти из комнаты? Прогресс сохранится у создателя комнаты.'))return;
+ if(ch)sb.removeChannel(ch);ch=null;localStorage.removeItem('vmSession');
+ $('#resume').style.display='none';show('menu');
+}
+
+// ---------- онлайн ----------
+function connect(){
+ online=false;partner=false;setStatus();
+ ch=sb.channel('vmeste-'+code,{config:{broadcast:{self:false},presence:{key:pid}}});
+ ch.on('broadcast',{event:'state'},({payload})=>{if(!isHost){S=payload;render()}})
+  .on('broadcast',{event:'act'},({payload})=>{if(isHost)act(payload)})
+  .on('broadcast',{event:'hello'},()=>{if(isHost&&S)push()})
+  .on('presence',{event:'sync'},onPresence)
+  .subscribe(async st=>{
+    online=st==='SUBSCRIBED';setStatus();
+    if(online){await ch.track({role:me});if(!isHost)ch.send({type:'broadcast',event:'hello',payload:{}});if(isHost&&S)push()}
+    else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){setTimeout(()=>{if(!online&&ch)reconnect()},3000)}
+  });
+}
+function reconnect(manual){
+ if(!sb||!code||!$('#room').classList.contains('on'))return;
+ if(manual&&online){toast('Связь в порядке');return}
+ if(manual)toast('Переподключаемся…');
+ if(ch)sb.removeChannel(ch);connect();
+}
+addEventListener('online',()=>reconnect());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!online)reconnect()});
+function onPresence(){
+ const pl=Object.values(ch.presenceState()).flat();
+ partner=pl.some(x=>x.role&&x.role!==me);dup=pl.filter(x=>x.role===me).length>1;
+ if(dup)toast('Вы выбрали одно и то же имя! Выйдите и выберите разные');
+ if(isHost&&partner&&S)push();else render();
+}
+function setStatus(){
+ $('#st').classList.toggle('ok',online);$('#stt').textContent=online?'Онлайн':'Нет связи — нажми';
+}
+function push(){
+ localStorage['vm-'+code]=JSON.stringify(S);
+ if(ch&&online)ch.send({type:'broadcast',event:'state',payload:S});
+ render();
+}
+function doAct(p){p.r=S.round;if(isHost)act(p);else if(online)ch.send({type:'broadcast',event:'act',payload:p});else toast('Нет связи')}
+
+// ---------- логика (выполняет создатель комнаты) ----------
+function act(p){
+ if(p.t==='start'){S.phase='play'}
+ else if(p.r!==undefined&&p.r!==S.round)return;
+ else if(p.t==='ans'&&S.phase==='play'){S.ans[p.who]=p.v;if(S.ans.k!==undefined&&S.ans.c!==undefined)resolve()}
+ else if(p.t==='hold'&&S.phase==='play'){S.hold[p.who]=p.v}
+ else if(p.t==='next'&&S.phase==='reveal'){S.round++;S.ans={};S.hold={};S.prog=0;S.up=0;S.gain=0;S.phase='play'}
+ push();
+}
+function resolve(){
+ const{ty}=cur();let pts=10;
+ if(ty==='m'){if(S.ans.k===S.ans.c){pts=25;S.matches++}else pts=5}
+ if(ty==='t')pts=15;
+ finish(pts);
+}
+function finish(pts){
+ const old=lvl(),ty=cur().ty;S.score+=pts;S.gain=pts;S.phase='reveal';S.done++;S.up=lvl()>old?lvl():0;
+ const add=(k,c)=>{if(c&&!S.ach.includes(k))S.ach.push(k)};
+ add('first',true);add('match',S.matches>=3);add('heart',ty==='h');add('lv2',lvl()>=2);add('s300',S.score>=300);add('r12',S.done>=12);
+}
+setInterval(()=>{
+ if(!isHost||!S||S.phase!=='play'||cur().ty!=='h')return;
+ if(S.hold.k&&S.hold.c)S.prog+=5;else if(S.prog>0)S.prog=Math.max(0,S.prog-2);else return;
+ if(S.prog>=100){S.prog=100;finish(30)}
+ push();
+},200);
+
+// ---------- отображение ----------
+function header(){
+ $('#wk').classList.toggle('on',me==='k'?online:partner);
+ $('#wc').classList.toggle('on',me==='c'?online:partner);
+ if(S){$('#lvl').textContent='Ур. '+lvl();$('#sc').textContent=S.score+' ★';$('#bar').style.width=(S.score%100)+'%'}
+}
+function render(force){
+ if(!$('#room').classList.contains('on'))return;
+ header();
+ if(S&&S.round!==lastRound){draft='';lastRound=S.round}
+ const inGame=S&&S.phase!=='lobby';
+ const sig=inGame?[S.phase,S.round,S.ans.k!==undefined,S.ans.c!==undefined,S.score].join():'L'+(S?1:0)+partner+dup;
+ if(sig===lastSig&&!force){light();return}
+ lastSig=sig;
+ $('#main').innerHTML=!inGame?lobby():S.phase==='play'?play():reveal();
+ light();notifyAch();
+}
+function notifyAch(){
+ if(!S)return;
+ if(seenAch===null){seenAch=S.ach.length;return}
+ if(S.ach.length>seenAch){const k=S.ach[S.ach.length-1];toast(AC[k][0]+' Достижение: '+AC[k][1])}
+ seenAch=S.ach.length;
+}
+function lobby(){
+ const o=N[other()];
+ let h=`<div class="card"><div class="tag">Комната</div><div class="codebox">${code}</div>`;
+ if(!S||!partner)h+=`<p class="wait">${isHost?`Отправь код или ссылку — ${o} скоро подключится`:`Подключаемся к комнате…`}</p>`;
+ h+=`<button class="btn ghost" onclick="share()">Поделиться ссылкой</button>`;
+ if(partner&&isHost)h+=`<p class="wait">${o} в комнате 💜</p><button class="btn" onclick="doAct({t:'start'})">Начать игру</button>`;
+ else if(partner)h+=`<p class="wait">${o} здесь 💜 Ждём, пока он${other()==='k'?'':'а'} начнёт…</p>`;
+ return h+'</div>';
+}
+function share(){
+ const url=location.origin+location.pathname+'?code='+code,text='Заходи в нашу игру «Вместе». Код комнаты: '+code;
+ if(navigator.share)navigator.share({title:'Вместе',text,url}).catch(()=>{});
+ else if(navigator.clipboard){navigator.clipboard.writeText(text+'\n'+url);toast('Ссылка скопирована')}
+ else prompt('Скопируй ссылку',url);
+}
+const TAG={q:'Вопрос друг другу',m:'Совпадение',t:'Совместное задание',h:'Мини-игра'};
+function waiting(){const o=other();return `<p class="wait">${S.ans[o]!==undefined?'':'Ждём '+N[o]+'…'}</p>`}
+function play(){
+ const{ty,i}=cur(),mine=S.ans[me],o=other();let b='';
+ const got=S.ans[o]!==undefined?`<p class="wait">${N[o]} уже ${o==='c'?'ответила':'ответил'} ✓</p>`:`<p class="wait">Ждём ${N[o]}…</p>`;
+ if(ty==='q'){
+  b=`<h2>${D.q[i]}</h2>`+(mine!==undefined?`<div class="ans"><small>Твой ответ</small>${esc(mine)}</div>${got}`:
+   `<textarea id="ta" maxlength="300" placeholder="Напиши от сердца…" oninput="draft=this.value">${esc(draft)}</textarea><button class="btn" onclick="sendQ()">Отправить</button>${S.ans[o]!==undefined?got:''}`);
+ }else if(ty==='m'){
+  const q=D.m[i];
+  b=`<h2>${q.t}</h2><p class="wait" style="margin:-8px 0 4px;text-align:left">Выбери своё. Совпадёте — бонус!</p>`+q.o.map((t,j)=>`<button class="opt ${mine===j?'sel':''}" ${mine!==undefined?'disabled':''} onclick="doAct({t:'ans',who:me,v:${j}})">${t}</button>`).join('')+(mine!==undefined?got:'');
+ }else if(ty==='t'){
+  b=`<h2>${D.t[i]}</h2>`+(mine!==undefined?got:`<button class="btn" onclick="doAct({t:'ans',who:me,v:1})">Мы сделали ✓</button>`)+(mine===undefined&&S.ans[o]!==undefined?got:'');
+ }else{
+  b=`<h2>Сердцебиение</h2><p class="wait" style="margin:-8px 0 0">Зажмите сердце одновременно и держите, пока кольцо не заполнится</p>
+  <div class="ringw"><svg viewBox="0 0 230 230"><circle cx="115" cy="115" r="105" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle id="rg" cx="115" cy="115" r="105" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="660" stroke-dashoffset="660"/><defs><linearGradient id="g"><stop offset="0" stop-color="#ff5c9a"/><stop offset="1" stop-color="#c58bff"/></linearGradient></defs></svg>
+  <button class="hb" id="hb" oncontextmenu="return false">❤</button></div><p class="wait" id="hs"></p>`;
+ }
+ return `<div class="card"><div class="tag">${TAG[ty]}</div>${b}</div>`;
+}
+function sendQ(){const v=($('#ta').value||'').trim();if(!v)return toast('Сначала напиши ответ');doAct({t:'ans',who:me,v})}
+function light(){
+ if(!S||S.phase!=='play'||cur().ty!=='h')return;
+ const rg=$('#rg'),hb=$('#hb');if(!rg)return;
+ rg.style.strokeDashoffset=660-6.6*S.prog;
+ const o=other();$('#hs').textContent=S.hold[o]?`${N[o]} держит ❤`:`${N[o]} пока не держит`;
+ if(!hb.dataset.b){hb.dataset.b=1;
+  const set=v=>{hb.classList.toggle('me',v);if(navigator.vibrate&&v)navigator.vibrate(20);doAct({t:'hold',who:me,v})};
+  hb.addEventListener('pointerdown',e=>{e.preventDefault();hb.setPointerCapture(e.pointerId);set(true)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>hb.addEventListener(ev,()=>{if(hb.classList.contains('me'))set(false)}));
+ }
+}
+function reveal(){
+ const{ty,i}=cur(),k=S.ans.k,c=S.ans.c;let b='';
+ if(ty==='q')b=`<h2>${D.q[i]}</h2><div class="ans"><small>Кирилл</small>${esc(k)}</div><div class="ans"><small>Камила</small>${esc(c)}</div>`;
+ else if(ty==='m'){const q=D.m[i];b=`<h2>${q.t}</h2><div class="ans"><small>Кирилл</small>${q.o[k]}</div><div class="ans"><small>Камила</small>${q.o[c]}</div><p class="wait">${k===c?'Вы выбрали одно и то же! 🎉':'Разные ответы — тоже интересно 😉'}</p>`}
+ else if(ty==='t')b=`<h2>${D.t[i]}</h2><p class="wait">Вы справились вместе 💜</p>`;
+ else b=`<h2>Сердцебиение</h2><p class="wait">Ваши сердца бьются в унисон 💓</p>`;
+ let st='';
+ if(S.up){const ch=STORY[Math.min(S.up-1,STORY.length-1)];st=`<div class="tag">Новая глава истории</div><div class="story"><b>${ch[0]}</b><br>${ch[1]}</div>`}
+ return `<div class="card"><div class="tag">${TAG[ty]}</div>${b}<div class="big">+${S.gain} ★</div>${st}<button class="btn" onclick="doAct({t:'next'})">Дальше</button></div>`;
+}
+function openStory(){
+ if(!S){toast('История начнётся вместе с игрой');return}
+ const n=Math.min(lvl(),STORY.length);
+ let h='<h2>Наша история</h2>'+STORY.slice(0,n).map(c=>`<div class="story"><b>${c[0]}</b><br>${c[1]}</div>`).join('');
+ if(n<STORY.length)h+=`<p class="wait" style="text-align:left">Следующая глава откроется на уровне ${n+1}</p>`;
+ h+='<h2 style="margin-top:26px">Достижения</h2>'+Object.entries(AC).map(([k,v])=>`<div class="ach ${S.ach.includes(k)?'u':''}"><span style="font-size:26px">${v[0]}</span>${v[1]}</div>`).join('');
+ h+='<button class="btn ghost" onclick="$(\'#ov\').classList.remove(\'on\')">Закрыть</button>';
+ $('#ovc').innerHTML=h;$('#ov').classList.add('on');
+}
+</script>
+</body>
+</html>
